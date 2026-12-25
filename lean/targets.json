@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261225-014133-0F73-ZhouGreedyPrimeGoldbach",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "af5c842003b40a24a8f77badb44afe9558eb41dde4b3802e48dcc87bdb52a480",
+      "source": {
+        "revision": "210b77c365d2ff12265748b89577038588d5fc85",
+        "path": "README.md",
+        "sha256": "04e26bd8253abe00d1f885d28369373d8e152f872aea94b4d3973eb4ad8419f4",
+        "authors": [
+          "Lei Zhou"
+        ],
+        "locator": "OEIS A394657, revision nine, lines five through seven, counting rule and positivity conjecture on line seven.",
+        "prior_credit": "Lei Zhou introduced both sequences, gave the table and posed the conjecture. The finite path description draws on the membership rule of bear20252026. Following a reduction by goldjoshua81-dev, mkahugu verified existence through index 10000. After a further split by walterreade, KoaOkano extended this to 10300, crediting mkahugu and a checking technique by Genbox."
+      },
+      "reading": {
+        "en": {
+          "statement": "Start with $2$. After a term $p$, take the least prime $q>p$ with $q-p=2^a3^b$ for integers $a,b\\ge0$, if such a prime exists. Let $G$ be the set of primes reached after finitely many steps, including $2$. For an integer $n\\ge1$, let $A(n)$ count pairs $p,q\\in G$ with $p\\le q$ and $p+q=2n$.\n\nIs $A(n)>0$ for every integer $n\\ge3$?",
+          "title": "Goldbach partitions using a greedy prime sequence",
+          "value": "A positive answer would provide Goldbach partitions using only primes selected by a fixed rule on consecutive gaps."
+        },
+        "zh": {
+          "statement": "从 $2$ 开始。每得到一项 $p$，就取满足 $q>p$ 且 $q-p=2^a3^b$ 的最小素数 $q$，其中 $a,b$ 为非负整数。若无这样的素数就停止。令 $G$ 为有限步内能到达的素数集合，包括 $2$。对整数 $n\\ge1$，令 $A(n)$ 为满足 $p\\le q$ 且 $p+q=2n$ 的数对 $p,q\\in G$ 的个数。\n\n是否对每个整数 $n\\ge3$ 都有 $A(n)>0$？",
+          "title": "贪心素数列中的哥德巴赫猜想",
+          "value": "肯定的回答将表明，仅用相邻差满足指定规则的贪心素数列，就足以给出哥德巴赫分拆。"
+        }
+      }
+    }
+  }
 }
