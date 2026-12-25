@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "af5c842003b40a24a8f77badb44afe9558eb41dde4b3802e48dcc87bdb52a480",
-      "source": {
-        "revision": "210b77c365d2ff12265748b89577038588d5fc85",
-        "path": "README.md",
-        "sha256": "04e26bd8253abe00d1f885d28369373d8e152f872aea94b4d3973eb4ad8419f4",
-        "authors": [
-          "Lei Zhou"
-        ],
-        "locator": "OEIS A394657, revision nine, lines five through seven, counting rule and positivity conjecture on line seven.",
-        "prior_credit": "Lei Zhou introduced both sequences, gave the table and posed the conjecture. The finite path description draws on the membership rule of bear20252026. Following a reduction by goldjoshua81-dev, mkahugu verified existence through index 10000. After a further split by walterreade, KoaOkano extended this to 10300, crediting mkahugu and a checking technique by Genbox."
-      },
       "reading": {
         "en": {
           "statement": "Start with $2$. After a term $p$, take the least prime $q>p$ with $q-p=2^a3^b$ for integers $a,b\\ge0$, if such a prime exists. Let $G$ be the set of primes reached after finitely many steps, including $2$. For an integer $n\\ge1$, let $A(n)$ count pairs $p,q\\in G$ with $p\\le q$ and $p+q=2n$.\n\nIs $A(n)>0$ for every integer $n\\ge3$?",
@@ -35,7 +23,43 @@
           "title": "贪心素数列中的哥德巴赫猜想",
           "value": "肯定的回答将表明，仅用相邻差满足指定规则的贪心素数列，就足以给出哥德巴赫分拆。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The smallest sum is six. There is no upper bound on the index and no assumption about continuation of the greedy sequence.",
+        "correspondence": {
+          "conclusion": "The even number twice the index is a sum of two greedy primes.",
+          "correspondence": "Primality is expressed by the lower bound two and the condition on divisors. Each gap is a product of powers with nonnegative exponents. A witness for membership specifies a finite initial path. Only positions through its endpoint are constrained. Each step must be eligible and no larger than any eligible successor. The endpoint at zero steps is two. Positivity of a finite count means there is at least one pair. The smaller term comes first, and equality of the two terms is allowed. Each representation has a smaller term bounded by the index, so the counted set is finite.",
+          "definitions": "The summands are primes reached in finitely many greedy steps from two. An empty product gives gap one. Repetition is allowed.",
+          "hypotheses": "Every integer index at least three.",
+          "reviewer": "site-review--r9O3XLLYTH7uxDGCdN2Ew3sgy0X5nYUn6rflTJarf8",
+          "scope": "The smallest sum is six. There is no upper bound on the index and no assumption about continuation of the greedy sequence.",
+          "source_statement": "Start with $2$. After a term $p$, take the least prime $q>p$ with $q-p=2^a3^b$ for integers $a,b\\ge0$, if such a prime exists. Let $G$ be the set of primes reached after finitely many steps, including $2$. For an integer $n\\ge1$, let $A(n)$ count pairs $p,q\\in G$ with $p\\le q$ and $p+q=2n$.\n\nIs $A(n)>0$ for every integer $n\\ge3$?"
+        },
+        "dependencies": "Natural number arithmetic, divisibility, order, finite paths and finite lists.",
+        "domains": "The summands are primes reached in finitely many greedy steps from two. An empty product gives gap one. Repetition is allowed.",
+        "evidence": {
+          "audit_sha256": "9d18b0c420b6d0648a7039c2fe33d5f655cc0eef40193a917e1ec064b04c273e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a79ca154e2113918d81e28f31d1139d1849934faa6e869f06bf1ab5041c88d0e"
+        },
+        "nonvacuity": "The starting prime is two. The permitted gap one leads to three, and six has the pair consisting of three twice.",
+        "preparer": "site-publication-210b77c365d2ff12265748b89577038588d5fc85",
+        "reviewer": "site-review--r9O3XLLYTH7uxDGCdN2Ew3sgy0X5nYUn6rflTJarf8",
+        "source_sha256": "04e26bd8253abe00d1f885d28369373d8e152f872aea94b4d3973eb4ad8419f4",
+        "target_digest": "af5c842003b40a24a8f77badb44afe9558eb41dde4b3802e48dcc87bdb52a480"
+      },
+      "source": {
+        "authors": [
+          "Lei Zhou"
+        ],
+        "locator": "OEIS A394657, revision nine, lines five through seven, counting rule and positivity conjecture on line seven.",
+        "path": "README.md",
+        "prior_credit": "Lei Zhou introduced both sequences, gave the table and posed the conjecture. The finite path description draws on the membership rule of bear20252026. Following a reduction by goldjoshua81-dev, mkahugu verified existence through index 10000. After a further split by walterreade, KoaOkano extended this to 10300, crediting mkahugu and a checking technique by Genbox.",
+        "revision": "210b77c365d2ff12265748b89577038588d5fc85",
+        "sha256": "04e26bd8253abe00d1f885d28369373d8e152f872aea94b4d3973eb4ad8419f4"
+      },
+      "state": "ready",
+      "target_digest": "af5c842003b40a24a8f77badb44afe9558eb41dde4b3802e48dcc87bdb52a480"
     }
   }
 }

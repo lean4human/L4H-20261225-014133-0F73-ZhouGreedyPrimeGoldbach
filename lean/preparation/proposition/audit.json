@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Two qualifies and one does not. The initial path endpoint at zero steps is treated separately.",
+      "clause": "prime",
+      "conclusion": "A qualifying successor is a natural prime as in the named sequence.",
+      "definitions": "The conjunction is precisely Nat.prime_def, including the lower bound and the allowed divisor values.",
+      "dependencies": "Uses natural divisibility and the pinned Mathlib declaration Nat.prime_def.",
+      "hypotheses": "The lower bound two excludes zero and one from the prime predicate.",
+      "nonvacuity": "The prime two satisfies the predicate and initializes the verified greedy path.",
+      "quantifiers": "Every proposed successor is tested for primality and every natural divisor is subject to the specified rule.",
+      "scope_and_credit": "Lei Zhou's A393798 line 5 requires primes. The external membership type uses the same Nat.Prime predicate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Gap one is admitted with both exponents zero, as explicitly illustrated in A393798 line 7.",
+      "clause": "gap",
+      "conclusion": "The predicate accepts precisely a larger prime joined by a gap with no prime divisor above three.",
+      "definitions": "A positive three-smooth gap is expressed by a product of powers of two and three.",
+      "dependencies": "Only natural powers and subtraction of the current value from a strictly larger value are used.",
+      "hypotheses": "The strict increase prevents saturated subtraction from encoding a nonpositive gap.",
+      "nonvacuity": "The pair two then three supplies an eligible step with positive gap one.",
+      "quantifiers": "The condition ranges over two natural exponents for every proposed increasing pair.",
+      "scope_and_credit": "A393798 lines 5 and 7 by Lei Zhou supply the rule and show how the first gap is interpreted.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A path of length zero contains two and requires no transition.",
+      "clause": "start",
+      "conclusion": "The finite initial segment encodes precisely the values reachable from the stated starting prime.",
+      "definitions": "The path begins at two and membership means being its value at the chosen terminal index.",
+      "dependencies": "The finite-path constructor was compared in Lean with the external inductive start constructor.",
+      "hypotheses": "The path conditions only govern the finitely many positions strictly before the terminal index.",
+      "nonvacuity": "The constant function at two with terminal index zero gives a concrete start witness.",
+      "quantifiers": "The length witness ranges over all natural numbers, each with its own endpoint and path function.",
+      "scope_and_credit": "The starting prime is from Lei Zhou's A393798 line 5. The finite membership comparison credits bear20252026.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton initial path has no steps. For length one only the transition from two is checked.",
+      "clause": "step",
+      "conclusion": "Every step of the path follows the greedy rule rather than choosing arbitrary eligible gaps.",
+      "definitions": "At position i the candidate successor is the value of the path at i plus one.",
+      "dependencies": "The proof extends the inductive membership one step at a time using the verified prime and smooth predicates.",
+      "hypotheses": "The guard stops the condition at the chosen endpoint. Values after it do not affect reachability.",
+      "nonvacuity": "The first transition from two to three satisfies the verified finite-step certificate.",
+      "quantifiers": "For every index below the chosen length, both the eligible-step test and comparison are required.",
+      "scope_and_credit": "A393798 lines 5 and 7 give the rule and an example. No infinitude assumption from that entry is imported.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The eligible prime 131 can follow 113 even though 127 is prime, because gap 14 fails eligibility.",
+      "clause": "least",
+      "conclusion": "Equivalently, there is no eligible prime strictly between the current value and the selected successor.",
+      "definitions": "Minimality is the inequality putting the chosen eligible successor at or below all other eligible values.",
+      "dependencies": "The Lean bridge proves both directions between the global comparison and exclusion of intermediate eligible values.",
+      "hypotheses": "The antecedent repeats the same larger-prime and smooth-gap test used for the chosen step.",
+      "nonvacuity": "At the first step three is eligible and no larger-than-two natural prime is smaller than three.",
+      "quantifiers": "The comparison quantifies over every natural candidate successor at each admissible path step.",
+      "scope_and_credit": "A393798 lines 5 and 8 by Lei Zhou specify the least eligible prime and the skipped prime 127.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first required sum is six. Index two is excluded from this conjecture while the example at that index remains valid.",
+      "clause": "range",
+      "conclusion": "For every such index there must be at least one permitted pair summing to twice that index.",
+      "definitions": "The index denotes half of the even number in the original source, rather than the number itself.",
+      "dependencies": "The finite coverage through 10300 is corroborating evidence, with no implication for arbitrary larger indices.",
+      "hypotheses": "Only the lower bound three is imposed. The conjecture does not require the finite prefix to extend by assumption.",
+      "nonvacuity": "Index three is in scope and the two occurrences of three provide a permitted representation.",
+      "quantifiers": "The statement quantifies universally over all natural indices at least three without a largest index.",
+      "scope_and_credit": "The full lower-bounded quantifier is Lei Zhou's conjecture from line 7, not a statement of the finite follow-up proofs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A pair of equal values is admissible, as in the witness at index three.",
+      "clause": "witness",
+      "conclusion": "One pair suffices for positivity. It has no asserted multiplicity beyond being a witness.",
+      "definitions": "A positive finite count is equivalent to the existence of a member of the set of unordered pairs.",
+      "dependencies": "The finite-path membership was proved equivalent to the complete InGrimm inductive definition in Lean.",
+      "hypotheses": "Each witness must satisfy finite-path membership in A393798 independently.",
+      "nonvacuity": "The verified first steps allow three twice and give a concrete witness for the first required index.",
+      "quantifiers": "For each index the existential is over two natural terms of the same greedy sequence.",
+      "scope_and_credit": "A394657 lines 5 and 7 bind positivity to the specified restricted partitions. Prior finite work is credited separately.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equal pair of threes satisfies the comparison at six and is preserved.",
+      "clause": "order",
+      "conclusion": "The restriction to ordered representatives does not change whether the finite unordered count is positive.",
+      "definitions": "The weak inequality reads the unordered pair in increasing order with equality allowed.",
+      "dependencies": "The Lean equivalence sorts the two terms using totality and uses commutativity of addition.",
+      "hypotheses": "Both membership constraints are symmetric, so exchanges do not weaken the requirement.",
+      "nonvacuity": "Given any two permitted terms, the total order supplies one of the two allowed orientations.",
+      "quantifiers": "The order comparison is inside the existential, so the same witness also satisfies the sum and membership.",
+      "scope_and_credit": "A394657 line 5 explicitly says unordered and line 10 exemplifies a repeated term.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index three, three plus three equals six. Four is the distinct boundary used in the ordinary Goldbach implication.",
+      "clause": "total",
+      "conclusion": "The target asks for exactly the restricted decomposition of the original even number.",
+      "definitions": "The sum is twice the source index, with no shift from the printed data offset.",
+      "dependencies": "Uses exact natural addition. The Lean implication rewrites an even natural number as twice its half.",
+      "hypotheses": "Both terms must be reachable primes. The equation alone is insufficient to count as a witness.",
+      "nonvacuity": "The verified examples provide actual sums, including the six independent pairs at index 65.",
+      "quantifiers": "The equation holds for the two terms chosen at each admissible index.",
+      "scope_and_credit": "The sum condition is Lei Zhou's A394657 line 5 and the implication without the restriction matches public DA96.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a79ca154e2113918d81e28f31d1139d1849934faa6e869f06bf1ab5041c88d0e",
+  "repository": "lean4human/L4H-20261225-014133-0F73-ZhouGreedyPrimeGoldbach",
+  "reviewer_operation": "site-review--r9O3XLLYTH7uxDGCdN2Ew3sgy0X5nYUn6rflTJarf8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The audit checks all shared definitions and the complete universally quantified range and existential conclusion. It verifies that the witnesses are both permitted, can be put in nondecreasing order, and add to twice the index. The original edition, corresponding target, English and Chinese statements match. The equivalence to the external inductive formulation was mechanically checked. The independent finite check does not decide the unbounded mathematical conjecture.",
+  "source_digest": "04e26bd8253abe00d1f885d28369373d8e152f872aea94b4d3973eb4ad8419f4",
+  "target_id": "proposition"
+}
